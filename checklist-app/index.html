@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="A simple place to make lists, keep track, and get things done.">
+  <title>Daylist — Your checklists</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Checklist navigation">
+      <a class="brand" href="#" aria-label="Daylist home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M8 16.5l5 5L24 10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>daylist<span class="brand-period">.</span></span>
+      </a>
+
+      <div class="sidebar-heading">
+        <span>Your lists</span>
+        <span class="list-total" id="list-total">0</span>
+      </div>
+      <nav class="list-nav" id="list-nav" aria-label="Your checklists"></nav>
+      <button class="new-list-button" id="new-list" type="button">
+        <span aria-hidden="true">+</span>
+        <span>New checklist</span>
+        <span class="shortcut">N</span>
+      </button>
+
+      <div class="sidebar-note">
+        <span class="note-sparkle" aria-hidden="true">✳</span>
+        <p>Small steps add up.<br><strong>Keep going.</strong></p>
+      </div>
+      <div class="sidebar-footer">
+        <span class="save-indicator" aria-hidden="true"></span>
+        <span id="save-status">Saved on this device</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <span class="date-label" id="today-label"></span>
+        <span class="local-badge"><span aria-hidden="true">◉</span> Just for you</span>
+      </header>
+
+      <section class="checklist-view" aria-label="Selected checklist">
+        <div class="list-kicker"><span class="kicker-line"></span> YOUR CHECKLIST</div>
+        <div class="title-row">
+          <input class="checklist-title" id="checklist-title" type="text" maxlength="60" aria-label="Checklist name">
+          <button class="icon-button delete-list-button" id="delete-list" type="button" aria-label="Delete this checklist" title="Delete checklist">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M5.5 7l1 13h11l1-13M9 7V4h6v3"/></svg>
+          </button>
+        </div>
+        <p class="list-description" id="list-description">One thing at a time. You’ve got this.</p>
+
+        <section class="progress-card" aria-label="Checklist progress">
+          <div class="progress-copy">
+            <span class="progress-label">YOUR PROGRESS</span>
+            <span class="progress-count" id="progress-count">0 of 0 done</span>
+          </div>
+          <div class="progress-track" role="progressbar" id="progress-bar" aria-label="Checklist completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="progress-fill" id="progress-fill"></span>
+          </div>
+          <span class="progress-percent" id="progress-percent">0%</span>
+        </section>
+
+        <div class="tasks-heading">
+          <h2>Things to do <span id="task-count">0</span></h2>
+          <button class="clear-done-button" id="clear-done" type="button" hidden>Clear completed</button>
+        </div>
+        <ul class="task-list" id="task-list" aria-label="Checklist items"></ul>
+
+        <form class="add-task-form" id="add-task-form">
+          <span class="add-icon" aria-hidden="true">+</span>
+          <input id="new-task" type="text" maxlength="180" placeholder="Add a new task..." autocomplete="off" aria-label="New task">
+          <button type="submit">Add task <span aria-hidden="true">↵</span></button>
+        </form>
+
+        <p class="keyboard-hint"><kbd>Enter</kbd> to add a task <span>·</span> Click a task to edit it</p>
+      </section>
+
+      <footer class="main-footer">
+        <span>Made for your everyday to-dos</span>
+        <span class="footer-flower" aria-hidden="true">✳</span>
+      </footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
